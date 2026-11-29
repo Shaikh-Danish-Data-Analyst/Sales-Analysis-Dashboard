@@ -1,0 +1,50 @@
+Open Power Bi--> Go to Execl File-->Add File--> SalesDashboard--> Tranformat Data
+
+Create new Columns for Day, month, Year--> Go to--> Add Columns--> Select Date--> Day, month, Years, month name
+
+Selct Columns--> transform-->Extract--> First Char-->3 
+
+Go to--> home--> Combine-->Merge--> Input Table and Master Data table by ProductID
+Now extract the Master Data--> Clcik on Arrow
+And uncheck--> ProductID--> Press Closed and Apply.
+
+On Table--> Create Columns-->Total_Buying_Price = InputData[QUANTITY]*InputData[MasterData.BUYING PRIZE]--> Press Enter
+
+On Table--> Create Columns-->Total_Salling_Price = InputData[QUANTITY]* InputData[MasterData.SELLING PRICE]*(1-InputData[DISCOUNT %])--> Press Enter
+
+On Table--> Create Measure-->Profit = SUM(InputData[Total_Salling_Price]) - SUM(InputData[Total_Buying_Price])--> Press Enter
+Set Format --> Whole Number
+
+On Table--> Create Measure-->Profit % = Profit % = [Profit] / SUM(InputData[Total_Buying_Price])--> Press Enter
+Set Format --> Percentage
+-----------------------------------------------------///--------------------------------------
+Visualizations
+Set the Canva--> Type==> 16:9, Size==> 1920*1080
+
+Take Shape for Icon--> Shape==>Round Rectangle, Size==> 90*110, Background==>On, Visual Border==>On,
+Shadow==>On, Position==> Bottom Right.
+
+Take a TextBox Type--> SALES DASHBOARD, Set Size, Fornt, Palce.
+
+Add Slicer--> Field==> Year, Set Style==>Vertical List, Header [Title,Font, Color, Background Color] Value [Font, Color, Size], Effects [Background, Shadow, Visual Border==>On]
+Add Slicer--> Field==> Month, Set Style==>Vertical List, Header [Title,Font, Color, Background Color] Value [Font, Color, Size], Effects [Background, Shadow, Visual Border==>On]
+Add Slicer--> Field==> Sales Type, Set Style==>Dropdown, Header [Title,Font, Color, Background Color] Value [Font, Color, Size], Effects [Background, Shadow, Visual Border==>On]
+Add Slicer--> Field==> Payment Mode, Set Style==>Dropdown, Header [Title,Font, Color, Background Color] Value [Font, Color, Size], Effects [Background, Shadow, Visual Border==>On]
+
+Add Card --> Value==> Total_Salling_Value, CallOut-->Value [Font, Size, Color, Alignment] Label [Font, Size, Color, Position], Effects [Background, Shadow, Visual Border==>On]
+Add Card --> Value==> Quantity, CallOut-->Value [Font, Size, Color, Alignment] Label [Font, Size, Color, Position], Effects [Background, Shadow, Visual Border==>On]
+Add Filter--> Add Product ID, Filter Type==> Top N, Show Items==>Top, 1, By Value==> Total_Salling_Value.
+Add Card --> Value==> Profit, CallOut-->Value [Font, Size, Color, Alignment] Label [Font, Size, Color, Position], Effects [Background, Shadow, Visual Border==>On]
+Add Card --> Value==> Profit%, CallOut-->Value [Font, Size, Color, Alignment] Label [Font, Size, Color, Position], Effects [Background, Shadow, Visual Border==>On]
+
+Add Bar Chart--> X-axis==>MonthName, Y-axis==> Total Salling Price, Profit, Tooltips==>Profit %, Set--> x-axis[font,size, title, color], y-axis[font, size, color,title], Legend-->On, Data labels-->On, Title-->[font, size, color], Effects [Background, Shadow, Visual Border==>On]
+
+Add Area Chart-->X-axis==> Day, Y-axis==> Total Salling Price, Profit, Set--> x-axis[font,size, title, color], y-axis[font, size, color,title], Legend-->On, Data labels-->On, Title-->[font, size, color], Effects [Background, Shadow, Visual Border==>On]
+
+Add Clustered BarChart-->X-axis==>Total Salling Price, Y-axis==> MasterData.Product, Set--> x-axis[font,size, title, color], y-axis[font, size, color,title], Legend-->On, Data labels-->On, Title-->[font, size, color], Effects [Background, Shadow, Visual Border==>On]
+
+Add TreeMap-->Value==>Total Salling Price, Category==> MasterData.Category, Categorylabels-->On, Data labels-->On, Title-->[font, size, color], Effects [Background, Shadow, Visual Border==>On]
+
+Add Donut Chart-->Value==>Total Salling Price, Legend==> Sale Type, Legend-->On, Detail labels-->On, Title-->[font, size, color], Effects [Background, Shadow, Visual Border==>On]
+
+Add Donut Chart-->Value==>Total Salling Price, Legend==> Payment Mode, Legend-->On, Detail labels-->On, Title-->[font, size, color], Effects [Background, Shadow, Visual Border==>On]
